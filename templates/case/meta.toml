@@ -1,0 +1,28 @@
+id = "CVE-YYYY-NNNN"
+os = "linux" # linux 或 freebsd
+subsystem = ""
+title = ""
+tags = []
+related = []
+source = "" # 上游公告 URL
+checked = "" # YYYY-MM-DD
+record_state = "unknown" # PUBLISHED / REJECTED / unknown
+stage = "queued"
+poc_status = "not_started"
+verification = "not_run"
+
+# 每个分支单独一组，未知字段可省略
+# [[revisions]]
+# branch = ""
+# fixed = ""
+# advisory_tip = ""
+# fixes = []
+# tests = []
+
+# [[artifacts]]
+# kind = "reference"
+# origin = ""
+# license = ""
+# sha256 = ""
+# storage_id = ""
+# review = "unreviewed"

@@ -1,0 +1,23 @@
+# 可选，按需要复制到案例目录。这是记录清单，不会执行命令。
+[tools]
+git_revision = ""
+flake_lock_sha256 = ""
+host_os_arch = ""
+vm_version = ""
+accelerator = ""
+cpu_features = []
+
+[guest]
+os_arch = ""
+source_revision = ""
+config_sha256 = ""
+image_source = ""
+image_sha256 = ""
+network = "off"
+host_shares = false
+
+[regression]
+suite = ""
+revision = ""
+test = ""
+expected = ""

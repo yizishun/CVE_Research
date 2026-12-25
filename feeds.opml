@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>内核安全公告</title></head>
+  <body>
+    <outline text="Linux · Kernel CVE" type="rss" xmlUrl="https://lore.kernel.org/linux-cve-announce/new.atom" htmlUrl="https://lore.kernel.org/linux-cve-announce/"/>
+    <outline text="FreeBSD · SA + EN" type="rss" xmlUrl="https://www.freebsd.org/security/feed.xml" htmlUrl="https://www.freebsd.org/security/advisories/"/>
+  </body>
+</opml>
