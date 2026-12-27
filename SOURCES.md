@@ -9,7 +9,7 @@
 | Linux | [linux-cve-announce](https://lore.kernel.org/linux-cve-announce/) · [邮件列表](https://subspace.kernel.org/vger.kernel.org.html) · [摘要订阅说明](https://subspace.kernel.org/subscribing.html) | [内核安全团队 vulns 仓库镜像](https://kernel.googlesource.com/pub/scm/linux/security/vulns/) 中的 [published](https://kernel.googlesource.com/pub/scm/linux/security/vulns/+/master/cve/published/) 按年份保存公告。按编号找同名 .mbox，读标题、文件路径、分支和提交。 |
 | FreeBSD | [官方 RSS](https://www.freebsd.org/security/feed.xml) · [安全通知邮件](https://lists.freebsd.org/subscription/freebsd-security-notifications) | [历年 SA](https://www.freebsd.org/security/advisories/) → 公告的 Module、Affects、Corrected 和修订表 → [源码历史](https://cgit.freebsd.org/src/)。[EN](https://www.freebsd.org/security/notices/) 单独备查。 |
 
-Linux 若偏好邮件，可向 `linux-cve-announce+subscribe-digest@vger.kernel.org` 发空邮件，按回信确认。FreeBSD 选 RSS 或邮件其中一种即可。[订阅文件](feeds.opml) 可导入阅读器，含 Linux Atom 与 FreeBSD RSS。本次网络访问 lore 页面及 Atom 返回 403，无法确认阅读器是否能直连。Linux 镜像的四份样本已读取。FreeBSD RSS 已解析，含 SA 和 EN，按标题前缀 `FreeBSD-SA-` 筛选，漏读时以完整列表为准。未代发邮件或开通订阅。
+Linux 若偏好邮件，可向 `linux-cve-announce+subscribe-digest@vger.kernel.org` 发空邮件，按回信确认。FreeBSD 选 RSS 或邮件其中一种即可。[订阅文件](feeds.opml) 可导入阅读器，含 Linux Atom 与 FreeBSD RSS。本次网络访问 lore 页面及 Atom 返回 403，无法确认阅读器是否能直连。FreeBSD RSS 已解析，含 SA 和 EN，按标题前缀 `FreeBSD-SA-` 筛选，漏读时以完整列表为准。未代发邮件或开通订阅。
 
 [Linux 官方说明](https://docs.kernel.org/process/cve.html)解释了为什么编号很多，也提醒适用性依赖具体配置。部分修复涉及多个提交。[FreeBSD 安全团队](https://www.freebsd.org/security/)区分基本系统、Ports、SA 和 EN。基本系统也有用户态组件，初期先看内核、文件系统和虚拟化。
 
@@ -24,7 +24,7 @@ Linux 若偏好邮件，可向 `linux-cve-announce+subscribe-digest@vger.kernel.
 | [内存，1 篇](https://lore.kernel.org/linux-cve-announce/?q=s%3Amm+OR+s%3Avma+OR+s%3Ahugetlb) | mm、vma、hugetlb | mm/ | vm、pmap、mmap |
 | [网络与进程，2 篇](https://lore.kernel.org/linux-cve-announce/?q=s%3Asocket+OR+s%3Atcp+OR+s%3Amptcp+OR+s%3Asched) | socket、tcp、mptcp、sched | net/、kernel/sched/ | socket、tcp、proc、jail、ptrace |
 
-方向是轮换建议。第一轮中 4 篇 Linux、3 篇 FreeBSD；当周没有合适的新公告，直接从历史记录补。虚拟化要分清宿主、客户机和设备模型，尤其要区分 FreeBSD 内核 vmm 与用户态 bhyve。
+方向是轮换建议。当周没有合适的新公告，直接从历史记录补。虚拟化要分清宿主、客户机和设备模型，尤其要区分 FreeBSD 内核 vmm 与用户态 bhyve。
 
 ## 从十条候选里选三条
 
@@ -37,8 +37,6 @@ Linux 若偏好邮件，可向 `linux-cve-announce+subscribe-digest@vger.kernel.
 
 ## 按需打开的参考资料
 
-- [CVE 官方数据仓库](https://github.com/CVEProject/cvelistV5)核对编号、记录状态与修改时间。例如 [ext4 的 JSON](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43066.json)。若记录变更或撤销，保留旧笔记并记录日期。查不到时写 unknown，不据此推断已撤销。
+- [CVE 官方数据仓库](https://github.com/CVEProject/cvelistV5)核对编号、记录状态与修改时间。若记录变更或撤销，保留旧笔记并记录日期。查不到时写 unknown，不据此推断已撤销。
 - [Linux 子系统维护信息](https://github.com/torvalds/linux/blob/master/MAINTAINERS)可把文件路径对应到维护列表，再用修复标题查 [lore](https://lore.kernel.org/all/) 的设计讨论。[Ubuntu CVE](https://ubuntu.com/security/cves) 用于核对具体发行版包，不把上游版本号直接套到发行版。
 - [Linux kselftest](https://docs.kernel.org/dev-tools/kselftest.html) 与 [FreeBSD 测试手册](https://docs.freebsd.org/en/books/developers-handbook/testing/)用于寻找测试依据。上游包含测试和自己运行通过要分开记录。
-
-本轮 Linux 四条在 CVE 服务可查到 PUBLISHED。FreeBSD 三条的编号与版本来自官方 SA，并核对了 releng/15.1 源码提交。此次 CVE 服务对这三条返回 404，中央记录状态保留为 unknown。

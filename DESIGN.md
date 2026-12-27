@@ -18,10 +18,10 @@ templates/           复制使用的空白模板
 ### 记录规则
 
 - CVE 编号是主键。子系统和机制分别记录，例如 ext4 与 MPTCP 都可带 refcount，VMA 与 ext4 都可带 rollback。用 related 关联其他 CVE。同一 SA 涉及多个编号时，各条共享公告链接。编号年份用于分目录，分析日期写在笔记中。
-- 把 `record_state`（CVE 发布状态）、`stage`（个人研读进度）、`verification`（本地验证结果）分开。初始为 unknown / queued / not_run。读完改为 reviewed，需补证可用 reading。验证可为 passed、failed 或 inconclusive，须有运行记录，注明实际测试范围。通过某项测试只证明该项观察符合预期。
+- 把 `record_state`（CVE 发布状态）、`stage`（个人研读进度）、`verification`（本地验证结果）分开。完成个人分析后以 `reviewed` 入库，发布状态和验证结果按实际情况填写。验证可为 passed、failed 或 inconclusive，须有运行记录，注明实际测试范围。通过某项测试只证明该项观察符合预期。
 - `poc_status` 单独记录自己编写 PoC 的进度，可选 `not_started`（未开始）、`in_progress`（尝试中）、`paused`（暂搁）、`written`（已写完）。即使代码写完，尚未实测时仍保留 `verification = "not_run"`。在验证摘要中标明验证对象，避免把上游测试通过当成自写 PoC 的结果。
 - 每个 `[[revisions]]` 表示一条分支的观察结果。首版只收录相关分支，不构成完整受影响版本表。按需补充引入提交、配置条件、发行版包和其他分支。仅有修复版本时，不倒推出所有旧版都有问题。记下核对日期，后续回移或撤销时保留历史。
-- 示例选取 Linux 6.18.y 和 FreeBSD releng/15.1 方便横向比较。前者另有主线示例。FreeBSD 公告修订点可能指向一组变更的末尾，须查看实际 diff。SQLite 的 cases 与 revisions 用 id 关联，后者一对多。标签和提交列表在索引内按空格拼接，原始数组保留在 TOML。
+- FreeBSD 公告修订点可能指向一组变更的末尾，须查看实际 diff。SQLite 的 cases 与 revisions 用 id 关联，后者一对多。标签和提交列表在索引内按空格拼接，原始数组保留在 TOML。
 - 每篇完成的最低标准是能独立解释正常规则、补丁理由、证据边界，以及一项可检查的测试预期。没有硬件或合适测试时，保留 not_run 和原因。
 
 ### Nix 与虚拟机
